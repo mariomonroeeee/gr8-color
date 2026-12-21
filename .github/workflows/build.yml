@@ -25,7 +25,7 @@ jobs:
 
   mac:
     needs: pruebas
-    runs-on: macos-15
+    runs-on: macos-15-intel  # las Mac ARM de GitHub suelen estar saturadas; esta compila para ARM e Intel igual
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
