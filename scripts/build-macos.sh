@@ -23,9 +23,14 @@ STAGE="$DIST/payload"
 B="$STAGE/$BUNDLE"
 mkdir -p "$B/Contents/MacOS" "$B/Contents/Resources"
 lipo "$ARM/libgr8color.dylib" "$X86/libgr8color.dylib" -create -output "$B/Contents/MacOS/GR8 Color"
-cp "$ARM/gr8color.rsrc" "$B/Contents/Resources/GR8 Color.rsrc"
-cp "$ARM/gr8color_PkgInfo" "$B/Contents/PkgInfo"
-cp "$ARM/gr8color_Info.plist" "$B/Contents/Info.plist"
+# Los archivos que genera build.rs (PiPL, PkgInfo, Info.plist) son iguales en ambas arquitecturas.
+find target -maxdepth 4 \( -name 'gr8color.rsrc' -o -name 'gr8color_PkgInfo' -o -name 'gr8color_Info.plist' \) -print
+pick() { find target -maxdepth 4 -name "$1" -print | head -1; }
+RSRC="$(pick gr8color.rsrc)"; PKGINFO="$(pick gr8color_PkgInfo)"; PLIST="$(pick gr8color_Info.plist)"
+[ -n "$RSRC" ] && [ -n "$PKGINFO" ] && [ -n "$PLIST" ] || { echo "No encontré los recursos del plugin"; exit 1; }
+cp "$RSRC" "$B/Contents/Resources/GR8 Color.rsrc"
+cp "$PKGINFO" "$B/Contents/PkgInfo"
+cp "$PLIST" "$B/Contents/Info.plist"
 PB=/usr/libexec/PlistBuddy
 $PB -c "Set :CFBundleIdentifier com.gr8.color.effect" "$B/Contents/Info.plist"
 $PB -c "Add :CFBundleExecutable string GR8 Color" "$B/Contents/Info.plist" || true
