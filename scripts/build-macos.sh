@@ -43,8 +43,12 @@ codesign --force --sign - --timestamp=none "$B"
 codesign --verify --verbose "$B"
 lipo -info "$B/Contents/MacOS/GR8 Color"
 
+# Que el instalador siempre lo ponga en la carpeta de Adobe (sin "reubicar" el bundle).
+pkgbuild --analyze --root "$STAGE" "$DIST/component.plist"
+$PB -c "Set :0:BundleIsRelocatable false" "$DIST/component.plist"
 pkgbuild \
   --root "$STAGE" \
+  --component-plist "$DIST/component.plist" \
   --install-location "/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore" \
   --identifier com.gr8.color.effect \
   --version "$VERSION" \
@@ -54,5 +58,5 @@ pkgbuild \
 (cd panel && zip -qr -X "$DIST/GR8Color-Panel-$VERSION.ccx" . -x "*.DS_Store")
 (cd panel && zip -qr -X "$DIST/GR8Color-Panel-$VERSION.zip" . -x "*.DS_Store")
 (cd "$STAGE" && zip -qry "$DIST/GR8Color-Efecto-$VERSION.zip" "$BUNDLE")
-rm -rf "$STAGE"
+rm -rf "$STAGE" "$DIST/component.plist"
 ls -la "$DIST"
