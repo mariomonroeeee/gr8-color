@@ -20,7 +20,7 @@
     t.textContent = msg;
     t.className = "toast show" + (isErr ? " err" : "");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.className = "toast"; }, isErr ? 5000 : 2500);
+    toastTimer = setTimeout(function () { t.className = "toast"; }, isErr ? 12000 : 3000);
   }
 
   /** Arrastre con eventos de puntero; detecta doble clic. */
@@ -107,17 +107,16 @@
     var spec = GR8.params.byKey[key];
     var row = el("div", "srow");
     var lbl = el("span", "lbl", label || spec.name);
-    var input = el("input");
-    input.type = "range"; input.min = spec.min; input.max = spec.max; input.step = spec.prec ? 0.1 : 1;
-    var num = el("span", "num");
-    row.appendChild(lbl); row.appendChild(input); row.appendChild(num);
-    input.addEventListener("input", function () { set(key, input.value, { noRefresh: true }); num.textContent = shown(); });
-    input.addEventListener("change", function () { set(key, input.value); flushSoon(0); });
+    var host = el("div", "gs-host");
+    row.appendChild(lbl); row.appendChild(host);
+    var sl = new GR8.Slider(host, {
+      min: spec.min, max: spec.max, step: spec.prec ? 0.1 : 1, prec: spec.prec, value: val(key),
+      onInput: function (v) { set(key, v, { noRefresh: true }); },
+      onEnd: function () { flushSoon(0); }
+    });
     var lastClick = 0;
     lbl.addEventListener("click", function () { var n = Date.now(); if (n - lastClick < 320) set(key, spec.def); lastClick = n; });
-    function shown() { var v = val(key); return spec.min < 0 ? signed(v, spec.prec) : fmt(v, spec.prec); }
-    controls[key] = function () { input.value = val(key); num.textContent = shown(); };
-    controls[key]();
+    controls[key] = function () { sl.set(val(key)); };
     return row;
   }
 
@@ -135,9 +134,10 @@
       wrap.appendChild(el("div", "wheel-title", w[1]));
       var vals = el("div", "wheel-vals"); wrap.appendChild(vals);
       var lum = el("div", "lum");
-      var lr = el("input"); lr.type = "range"; lr.min = -100; lr.max = 100; lr.step = 0.5;
-      var ln = el("span", "num");
-      lum.appendChild(el("span", "muted", "Luz&nbsp;")); lum.appendChild(lr); lum.appendChild(ln);
+      var lhost = el("div", "gs-host");
+      lum.appendChild(el("span", "muted", "Luz&nbsp;")); lum.appendChild(lhost);
+      var lsl = new GR8.Slider(lhost, { min: -100, max: 100, step: 0.5, value: val(p + "_l"),
+        onInput: function (v) { set(p + "_l", v, { noRefresh: true }); }, onEnd: function () { flushSoon(0); } });
       wrap.appendChild(lum);
       box.appendChild(wrap);
 
@@ -149,7 +149,7 @@
         var mag = Math.min(100, Math.sqrt(x * x + y * y));
         var hue = mag > 0.5 ? Math.round(((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360) + "°" : "–";
         vals.textContent = "Tono " + hue + " · Sat " + (mag / 100).toFixed(2);
-        lr.value = val(p + "_l"); ln.textContent = signed(val(p + "_l"), 0);
+        lsl.set(val(p + "_l"));
       }
       draggable(area, {
         start: function () { start = { x: val(p + "_x"), y: val(p + "_y") }; },
@@ -163,8 +163,6 @@
         },
         dbl: function () { set(p + "_x", 0); set(p + "_y", 0); set(p + "_l", 0); }
       });
-      lr.addEventListener("input", function () { set(p + "_l", lr.value, { noRefresh: true }); ln.textContent = signed(val(p + "_l"), 0); });
-      lr.addEventListener("change", function () { flushSoon(0); });
       controls[p + "_x"] = controls[p + "_y"] = controls[p + "_l"] = update;
       update();
     });
@@ -190,9 +188,9 @@
       var item = el("div", "hsl-item");
       var sw = el("span", "sw"); sw.style.backgroundColor = css;
       var vals = el("span", "vals");
-      var lr = el("input"); lr.type = "range"; lr.min = -100; lr.max = 100; lr.step = 1;
+      var lhost = el("div", "gs-host");
       item.appendChild(sw); item.appendChild(el("span", "nm", C.HSL_NAMES[i])); item.appendChild(vals);
-      item.appendChild(el("span", "muted", "Luz&nbsp;")); item.appendChild(lr);
+      item.appendChild(el("span", "muted", "Luz&nbsp;")); item.appendChild(lhost);
       list.appendChild(item);
       var kh = "hsl_" + key + "_h", ks = "hsl_" + key + "_s", kl = "hsl_" + key + "_l";
       function pos(h, s) {
@@ -203,8 +201,9 @@
         var p = pos(val(kh), val(ks));
         dot.style.left = p.x + "px"; dot.style.top = p.y + "px";
         vals.textContent = "T " + signed(val(kh), 0) + "° · S " + signed(val(ks), 0);
-        lr.value = val(kl);
+        if (lsl) lsl.set(val(kl));
       }
+      var lsl = null;
       var startP = null;
       draggable(dot, {
         start: function () { startP = pos(val(kh), val(ks)); },
@@ -220,8 +219,8 @@
         },
         dbl: function () { set(kh, 0); set(ks, 0); set(kl, 0); }
       });
-      lr.addEventListener("input", function () { set(kl, lr.value, { noRefresh: true }); });
-      lr.addEventListener("change", function () { flushSoon(0); });
+      lsl = new GR8.Slider(lhost, { min: -100, max: 100, step: 1, value: val(kl),
+        onInput: function (v) { set(kl, v, { noRefresh: true }); }, onEnd: function () { flushSoon(0); } });
       controls[kh] = controls[ks] = controls[kl] = update;
       update();
     });
@@ -323,12 +322,12 @@
       assign.appendChild(b);
     });
 
-    [["cam", "camMix", "camMixVal", "camClear"], ["cre", "creMix", "creMixVal", "creClear"]].forEach(function (s) {
-      var r = $(s[1]), n = $(s[2]);
-      r.addEventListener("input", function () { set(s[0] + "_mix", r.value, { noRefresh: true }); n.textContent = Math.round(r.value) + "%"; });
-      r.addEventListener("change", function () { flushSoon(0); });
-      $(s[3]).onclick = function () { set(s[0] + "_lut", 0); };
-      controls[s[0] + "_mix"] = function () { r.value = val(s[0] + "_mix"); n.textContent = Math.round(val(s[0] + "_mix")) + "%"; };
+    [["cam", "camMix", "camClear"], ["cre", "creMix", "creClear"]].forEach(function (s) {
+      var host = $(s[1]); host.innerHTML = "";
+      var sl = new GR8.Slider(host, { min: 0, max: 100, step: 1, suffix: "%", value: val(s[0] + "_mix"),
+        onInput: function (v) { set(s[0] + "_mix", v, { noRefresh: true }); }, onEnd: function () { flushSoon(0); } });
+      $(s[2]).onclick = function () { set(s[0] + "_lut", 0); };
+      controls[s[0] + "_mix"] = function () { sl.set(val(s[0] + "_mix")); };
       controls[s[0] + "_lut"] = function () { renderSlots(); renderLutGrid(); };
       controls[s[0] + "_mix"]();
     });
@@ -449,10 +448,10 @@
 
   // ---------- encabezado, estado y pie ----------
   function buildHeader() {
-    var r = $("strength"), n = $("strengthVal");
-    r.addEventListener("input", function () { set("strength", r.value, { noRefresh: true }); n.textContent = Math.round(r.value) + "%"; });
-    r.addEventListener("change", function () { flushSoon(0); });
-    controls.strength = function () { r.value = val("strength"); n.textContent = Math.round(val("strength")) + "%"; };
+    var host = $("strength"); host.innerHTML = "";
+    var ssl = new GR8.Slider(host, { min: 0, max: 100, step: 1, suffix: "%", value: val("strength"),
+      onInput: function (v) { set("strength", v, { noRefresh: true }); }, onEnd: function () { flushSoon(0); } });
+    controls.strength = function () { ssl.set(val("strength")); };
     controls.strength();
     $("compare").onclick = function () {
       var b = $("compare");
@@ -481,6 +480,10 @@
       toast("Corrección pegada en los clips seleccionados.");
     };
     $("resetAll").onclick = function () { var v = {}; GR8.params.list.forEach(function (p) { v[p.key] = p.def; }); setMany(v); };
+    $("diag").onclick = async function () {
+      try { var d = await GR8.ppro.diagnose(); toast(d, /NO está/.test(d)); console.log(d); }
+      catch (e) { toast(String(e.message || e), true); }
+    };
     var logo = $("logo");
     logo.onload = function () { logo.style.display = "block"; };
     if (logo.complete && logo.naturalWidth) logo.style.display = "block";

@@ -19,8 +19,7 @@
       <div class="spacer"></div>
       <div class="strength">
         <span class="muted">Fuerza</span>
-        <input type="range" id="strength" min="0" max="100" step="1" value="100">
-        <span id="strengthVal" class="num">100%</span>
+        <div id="strength" class="gs-host gs-head"></div>
       </div>
       <button id="compare" class="btn">Antes / Después</button>
     </header>
@@ -77,9 +76,9 @@
           <div class="chips mt" id="lutChips"></div>
           <div class="slots mt">
             <div class="slot" id="slotCam"><div class="muted small-text">LUT de cámara</div><div class="slot-name" id="slotCamName">Ninguno</div>
-              <div class="row"><input type="range" id="camMix" min="0" max="100" value="100"><span class="num" id="camMixVal">100%</span><button class="btn tiny" id="camClear">Quitar</button></div></div>
+              <div class="row"><div id="camMix" class="gs-host"></div><button class="btn tiny" id="camClear">Quitar</button></div></div>
             <div class="slot" id="slotCre"><div class="muted small-text">LUT creativo</div><div class="slot-name" id="slotCreName">Ninguno</div>
-              <div class="row"><input type="range" id="creMix" min="0" max="100" value="100"><span class="num" id="creMixVal">100%</span><button class="btn tiny" id="creClear">Quitar</button></div></div>
+              <div class="row"><div id="creMix" class="gs-host"></div><button class="btn tiny" id="creClear">Quitar</button></div></div>
           </div>
           <div class="row wrap mt">
             <span class="muted small-text">Clic en una miniatura:</span>
@@ -117,6 +116,7 @@
       <button class="btn" id="copyGrade">Copiar corrección</button>
       <button class="btn" id="pasteGrade">Pegar en seleccionados</button>
       <button class="btn" id="resetAll">Resetear todo</button>
+      <button class="btn" id="diag">Diagnóstico</button>
       <div class="spacer"></div>
       <span class="muted" id="footInfo"></span>
     </footer>
@@ -129,6 +129,7 @@
   <script src="js/color.js"></script>
   <script src="js/ppro.js"></script>
   <script src="js/luts.js"></script>
+  <script src="js/slider.js"></script>
   <script src="js/scrollbar.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>

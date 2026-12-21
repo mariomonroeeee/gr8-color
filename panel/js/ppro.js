@@ -10,6 +10,36 @@
 
   var MATCH_NAME = "AE.GR8 Color";
 
+  var resolvedMatch = null;
+
+  /** Busca el nombre interno real del efecto en la lista de Premiere
+   * (no siempre es "AE.GR8 Color"). Devuelve null si Premiere no lo cargó. */
+  async function resolveMatchName() {
+    if (resolvedMatch) return resolvedMatch;
+    var names = [], disp = [];
+    try { names = await ppro.VideoFilterFactory.getMatchNames(); } catch (e) {}
+    try { disp = await ppro.VideoFilterFactory.getDisplayNames(); } catch (e) {}
+    for (var i = 0; i < names.length; i++) {
+      if (/gr8\s*color/i.test(names[i]) || /gr8\s*color/i.test(disp[i] || "")) { resolvedMatch = names[i]; return resolvedMatch; }
+    }
+    return null;
+  }
+
+  function isOurs(mn) { return (resolvedMatch && mn === resolvedMatch) || /gr8\s*color/i.test(mn || ""); }
+
+  async function diagnose() {
+    var out = [];
+    try { out.push("Premiere " + require("uxp").host.version); } catch (e) {}
+    var names = [], disp = [];
+    try { names = await ppro.VideoFilterFactory.getMatchNames(); } catch (e) { out.push("getMatchNames falló: " + e); }
+    try { disp = await ppro.VideoFilterFactory.getDisplayNames(); } catch (e) {}
+    out.push("Efectos de video en Premiere: " + names.length);
+    var hits = [];
+    names.forEach(function (n, i) { if (/gr8/i.test(n) || /gr8/i.test(disp[i] || "")) hits.push(n + " (" + (disp[i] || "") + ")"); });
+    out.push(hits.length ? "GR8 encontrado: " + hits.join(", ") : "GR8 Color NO está cargado en Premiere.");
+    return out.join(" · ");
+  }
+
   function norm(s) { return String(s || "").normalize("NFC").trim().toLowerCase(); }
 
   async function context() {
@@ -45,7 +75,7 @@
       var comp = chain.getComponentAtIndex(i);
       var mn = "";
       try { mn = await comp.getMatchName(); } catch (e) {}
-      if (mn === MATCH_NAME || mn === "GR8 Color") return i;
+      if (isOurs(mn)) return i;
     }
     return -1;
   }
@@ -120,8 +150,10 @@
     if (!clips.length) return 0;
     var chains = [];
     for (var i = 0; i < clips.length; i++) chains.push(await clips[i].getComponentChain());
+    var mn = await resolveMatchName();
+    if (!mn) throw new Error("Premiere no tiene cargado el efecto GR8 Color. Revisa que instalaste el .pkg y que reiniciaste Premiere; en el panel Efectos debe aparecer en Efectos de video → GR8. Usa el botón Diagnóstico y mándame lo que diga.");
     var comps = [];
-    for (i = 0; i < clips.length; i++) comps.push(await ppro.VideoFilterFactory.createComponent(MATCH_NAME));
+    for (i = 0; i < clips.length; i++) comps.push(await ppro.VideoFilterFactory.createComponent(mn));
     var ok = false;
     project.lockedAccess(function () {
       ok = project.executeTransaction(function (ca) {
@@ -172,6 +204,7 @@
     inspectSelection: inspectSelection,
     readValues: readValues,
     addEffect: addEffect,
+    diagnose: diagnose,
     writeValues: writeValues
   };
 })(window.GR8 = window.GR8 || {});

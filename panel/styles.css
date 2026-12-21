@@ -20,7 +20,6 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple
 .tab.active { background: #2c2c30; color: #fff; font-weight: 600; }
 .spacer { flex: 1; }
 .strength { display: flex; flex-direction: row; align-items: center; margin: 4px 10px 4px 0; }
-.strength input { width: 110px; margin: 0 6px; }
 
 .status { padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--muted); display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; }
 .status .warn { color: #ffcf6b; margin-right: 8px; }
@@ -62,12 +61,10 @@ h2 { margin: 0; font-size: 13px; font-weight: 600; }
 .wheel-title { font-weight: 600; margin-top: 6px; font-size: 12px; }
 .wheel-vals { color: var(--muted); font-size: 10px; margin-top: 2px; }
 .wheel .lum { display: flex; flex-direction: row; align-items: center; width: 150px; margin-top: 4px; }
-.wheel .lum input { flex: 1; }
 
 .sliders { display: flex; flex-direction: row; flex-wrap: wrap; }
-.srow { display: flex; flex-direction: row; align-items: center; width: 50%; min-width: 220px; padding: 3px 8px 3px 0; box-sizing: border-box; }
+.srow { display: flex; flex-direction: row; align-items: center; width: 50%; min-width: 270px; padding: 3px 8px 3px 0; box-sizing: border-box; }
 .srow .lbl { width: 92px; color: #c8c8ce; }
-.srow input { flex: 1; }
 
 .hsl-row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
 .hsl-wheel { position: relative; width: 200px; height: 200px; margin: 0 14px 10px 0; }
@@ -78,7 +75,6 @@ h2 { margin: 0; font-size: 13px; font-weight: 600; }
 .hsl-item .sw { width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; }
 .hsl-item .nm { width: 70px; }
 .hsl-item .vals { color: var(--muted); font-size: 10px; width: 92px; }
-.hsl-item input { flex: 1; }
 
 .chips { display: flex; flex-direction: row; flex-wrap: wrap; }
 .chip { border: 1px solid #3a3a3f; background: transparent; color: #c8c8ce; border-radius: 12px; padding: 3px 10px; margin: 0 4px 4px 0; font-size: 11px; }
@@ -93,7 +89,6 @@ h2 { margin: 0; font-size: 13px; font-weight: 600; }
 .slot { flex: 1; min-width: 200px; background: var(--bg); border: 1px solid #333338; border-radius: 6px; padding: 6px 8px; margin: 0 6px 6px 0; }
 .slot.on { border-color: var(--accent); }
 .slot-name { margin: 2px 0 4px; font-weight: 500; }
-.slot .row input { flex: 1; }
 
 .lut-grid { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
 .lut { width: 140px; margin: 0 8px 8px 0; border: 2px solid transparent; border-radius: 6px; background: var(--bg); overflow: hidden; }
@@ -119,3 +114,12 @@ h2 { margin: 0; font-size: 13px; font-weight: 600; }
 .toast.show { display: block; }
 .toast.err { border-color: #e5484d; }
 .disabled { opacity: 0.5; }
+
+/* Slider propio (el nativo de UXP salta a los extremos). */
+.gs-host { flex: 1; display: flex; flex-direction: row; align-items: center; min-width: 80px; }
+.gs-head { width: 160px; flex: none; margin-left: 6px; }
+.gs-track { position: relative; flex: 1; height: 18px; margin: 0 8px 0 6px; }
+.gs-track::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 3px; border-radius: 2px; background: #3a3a3f; }
+.gs-fill { position: absolute; top: 8px; height: 3px; border-radius: 2px; background: var(--accent); }
+.gs-thumb { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 6px; background: #f2f2f4; border: 1px solid #1c1c1f; }
+.gs-box { width: 44px; background: #161618; color: var(--text); border: 1px solid #333338; border-radius: 4px; padding: 2px 4px; font-size: 11px; text-align: right; }

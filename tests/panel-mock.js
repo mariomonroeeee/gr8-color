@@ -31,7 +31,7 @@
     lockedAccess: function (f) { f(); },
     executeTransaction: function (f) { f({ addAction: function (a) { a(); } }); return true; }
   };
-  var ppro = { Project: { getActiveProject: async function () { return project; } }, VideoClipTrackItem: VideoClipTrackItem, VideoFilterFactory: { createComponent: async function () { return {}; } } };
+  var ppro = { Project: { getActiveProject: async function () { return project; } }, VideoClipTrackItem: VideoClipTrackItem, VideoFilterFactory: { createComponent: async function () { return {}; }, getMatchNames: async function () { return ["AE.ADBE Mosaic", "AE.GR8 Color"]; }, getDisplayNames: async function () { return ["Mosaico", "GR8 Color"]; } } };
 
   function cubeText(fn, n) {
     var s = "LUT_3D_SIZE " + n + "\n";

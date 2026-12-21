@@ -25,6 +25,16 @@ with sync_playwright() as p:
     box = dot.bounding_box()
     pg.mouse.move(box["x"] + 6, box["y"] + 6); pg.mouse.down(); pg.mouse.move(box["x"] + 46, box["y"] - 24, steps=5); pg.mouse.up()
     pg.wait_for_timeout(300)
+    # slider propio: clic a 3/4 de la barra de Exposición
+    pg.locator(".srow .gs-track").first.scroll_into_view_if_needed()
+    tr = pg.locator(".srow .gs-track").first.bounding_box()
+    pg.mouse.click(tr["x"] + tr["width"] * 0.75, tr["y"] + 9)
+    pg.mouse.move(tr["x"] + tr["width"] * 0.6, tr["y"] + 9)
+    pg.mouse.down(); pg.mouse.move(tr["x"] + tr["width"] * 0.7, tr["y"] + 9, steps=4); pg.mouse.up()
+    pg.wait_for_timeout(300)
+    print("exposicion tras clic y arrastre:", pg.evaluate("GR8.state.values.exposure"), pg.evaluate("document.querySelector('.srow .gs-box').value"))
+    pg.click("#diag"); pg.wait_for_timeout(300)
+    print("diagnostico:", pg.inner_text("#toast"))
     pg.screenshot(path=f"{out}/2_primaria_drag.png", full_page=True)
     for tab in ["hsl", "curvas", "luts", "looks"]:
         pg.click(f".tab[data-tab={tab}]")
