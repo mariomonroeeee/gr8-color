@@ -13,7 +13,7 @@ mock = open(os.path.join(os.path.dirname(__file__), "panel-mock.js")).read()
 errors = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-    pg = b.new_page(viewport={"width": 760, "height": 900})
+    pg = b.new_page(viewport={"width": 560, "height": 620})
     pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.add_init_script(mock)
@@ -40,3 +40,18 @@ srv.shutdown()
 print("errores:", errors)
 print("escrituras:", writes[:12], "... total", len(writes))
 print("indice:", index)
+
+# Prueba de la barra de desplazamiento: arrastrar la barra baja el contenido.
+with sync_playwright() as p:
+    srv2 = http.server.ThreadingHTTPServer(("127.0.0.1", 8766), handler)
+    threading.Thread(target=srv2.serve_forever, daemon=True).start()
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    pg = b.new_page(viewport={"width": 560, "height": 620})
+    pg.add_init_script(mock)
+    pg.goto("http://127.0.0.1:8766/index.html"); pg.wait_for_timeout(1200)
+    t = pg.locator(".vthumb").bounding_box()
+    pg.mouse.move(t["x"] + 4, t["y"] + 10); pg.mouse.down(); pg.mouse.move(t["x"] + 4, t["y"] + 400, steps=6); pg.mouse.up()
+    pg.wait_for_timeout(400)
+    print("scrollTop tras arrastrar la barra:", pg.evaluate("document.getElementById('main').scrollTop"))
+    pg.screenshot(path=f"{out}/4_scroll_abajo.png")
+    b.close(); srv2.shutdown()

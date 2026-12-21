@@ -9,8 +9,9 @@
   --accent: #5aa8ff;
 }
 
+html, body { height: 100%; overflow: hidden; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px; }
-#app { display: flex; flex-direction: column; min-height: 100vh; }
+#app { display: flex; flex-direction: column; height: 100vh; }
 
 .topbar { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-bottom: 1px solid var(--line); background: #1c1c1f; }
 .logo { height: 22px; margin-right: 10px; }
@@ -24,7 +25,12 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple
 .status { padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--muted); display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; }
 .status .warn { color: #ffcf6b; margin-right: 8px; }
 
-#main { flex: 1; padding: 10px; }
+/* Zona con scroll: encabezado y pie fijos, el contenido se desplaza. */
+.scroll-wrap { position: relative; flex: 1; min-height: 0; }
+#main { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 22px 10px 10px; }
+.vtrack { position: absolute; top: 4px; bottom: 4px; right: 3px; width: 10px; border-radius: 5px; background: #232326; }
+.vthumb { position: absolute; left: 1px; right: 1px; top: 0; border-radius: 4px; background: #55555c; }
+.vthumb:hover, .vthumb.drag { background: #7a7a82; }
 .page { display: none; }
 .page.active { display: block; }
 

@@ -45,6 +45,7 @@
       return;
     }
     GR8.ui.build();
+    GR8.scrollbar.attach(document.getElementById("main"), document.getElementById("vtrack"));
     GR8.main = { pollNow: function (force) { lastKey = null; return poll(force); } };
     if (GR8.ppro.available) {
       await poll(true);
