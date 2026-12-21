@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/color-core", "crates/effect"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

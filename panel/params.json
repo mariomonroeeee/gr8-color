@@ -1,0 +1,684 @@
+{
+ "version": 1,
+ "matchName": "GR8 Color",
+ "groups": [
+  {
+   "start": 1000,
+   "end": 1001,
+   "name": "General",
+   "collapsed": false,
+   "params": [
+    {
+     "id": 1,
+     "key": "strength",
+     "name": "Fuerza",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 0
+    }
+   ]
+  },
+  {
+   "start": 1002,
+   "end": 1003,
+   "name": "LUT de cámara",
+   "collapsed": true,
+   "params": [
+    {
+     "id": 2,
+     "key": "cam_lut",
+     "name": "LUT cámara ID",
+     "min": 0,
+     "max": 9999,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 3,
+     "key": "cam_mix",
+     "name": "LUT cámara mezcla",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 0
+    }
+   ]
+  },
+  {
+   "start": 1004,
+   "end": 1005,
+   "name": "Básicos",
+   "collapsed": false,
+   "params": [
+    {
+     "id": 4,
+     "key": "exposure",
+     "name": "Exposición",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 5,
+     "key": "temperature",
+     "name": "Temperatura",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 6,
+     "key": "tint",
+     "name": "Tinte",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 7,
+     "key": "contrast",
+     "name": "Contraste",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 8,
+     "key": "pivot",
+     "name": "Pivote",
+     "min": 0,
+     "max": 100,
+     "def": 50,
+     "prec": 0
+    },
+    {
+     "id": 9,
+     "key": "hi_region",
+     "name": "Región altas",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 10,
+     "key": "sh_region",
+     "name": "Región sombras",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 11,
+     "key": "saturation",
+     "name": "Saturación",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 12,
+     "key": "vibrance",
+     "name": "Vibrance",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 13,
+     "key": "fade",
+     "name": "Fade",
+     "min": 0,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    }
+   ]
+  },
+  {
+   "start": 1006,
+   "end": 1007,
+   "name": "3 vías",
+   "collapsed": false,
+   "params": [
+    {
+     "id": 14,
+     "key": "sh_x",
+     "name": "Sombras X",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 15,
+     "key": "sh_y",
+     "name": "Sombras Y",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 16,
+     "key": "sh_l",
+     "name": "Sombras luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 17,
+     "key": "mid_x",
+     "name": "Medios X",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 18,
+     "key": "mid_y",
+     "name": "Medios Y",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 19,
+     "key": "mid_l",
+     "name": "Medios luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 20,
+     "key": "hi_x",
+     "name": "Altas X",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 21,
+     "key": "hi_y",
+     "name": "Altas Y",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 22,
+     "key": "hi_l",
+     "name": "Altas luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    }
+   ]
+  },
+  {
+   "start": 1008,
+   "end": 1009,
+   "name": "Curvas",
+   "collapsed": true,
+   "params": [
+    {
+     "id": 23,
+     "key": "curve_l_0",
+     "name": "Curva Luma 0",
+     "min": 0,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 24,
+     "key": "curve_l_25",
+     "name": "Curva Luma 25",
+     "min": 0,
+     "max": 100,
+     "def": 25,
+     "prec": 1
+    },
+    {
+     "id": 25,
+     "key": "curve_l_50",
+     "name": "Curva Luma 50",
+     "min": 0,
+     "max": 100,
+     "def": 50,
+     "prec": 1
+    },
+    {
+     "id": 26,
+     "key": "curve_l_75",
+     "name": "Curva Luma 75",
+     "min": 0,
+     "max": 100,
+     "def": 75,
+     "prec": 1
+    },
+    {
+     "id": 27,
+     "key": "curve_l_100",
+     "name": "Curva Luma 100",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 1
+    },
+    {
+     "id": 28,
+     "key": "curve_r_0",
+     "name": "Curva Rojo 0",
+     "min": 0,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 29,
+     "key": "curve_r_25",
+     "name": "Curva Rojo 25",
+     "min": 0,
+     "max": 100,
+     "def": 25,
+     "prec": 1
+    },
+    {
+     "id": 30,
+     "key": "curve_r_50",
+     "name": "Curva Rojo 50",
+     "min": 0,
+     "max": 100,
+     "def": 50,
+     "prec": 1
+    },
+    {
+     "id": 31,
+     "key": "curve_r_75",
+     "name": "Curva Rojo 75",
+     "min": 0,
+     "max": 100,
+     "def": 75,
+     "prec": 1
+    },
+    {
+     "id": 32,
+     "key": "curve_r_100",
+     "name": "Curva Rojo 100",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 1
+    },
+    {
+     "id": 33,
+     "key": "curve_g_0",
+     "name": "Curva Verde 0",
+     "min": 0,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 34,
+     "key": "curve_g_25",
+     "name": "Curva Verde 25",
+     "min": 0,
+     "max": 100,
+     "def": 25,
+     "prec": 1
+    },
+    {
+     "id": 35,
+     "key": "curve_g_50",
+     "name": "Curva Verde 50",
+     "min": 0,
+     "max": 100,
+     "def": 50,
+     "prec": 1
+    },
+    {
+     "id": 36,
+     "key": "curve_g_75",
+     "name": "Curva Verde 75",
+     "min": 0,
+     "max": 100,
+     "def": 75,
+     "prec": 1
+    },
+    {
+     "id": 37,
+     "key": "curve_g_100",
+     "name": "Curva Verde 100",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 1
+    },
+    {
+     "id": 38,
+     "key": "curve_b_0",
+     "name": "Curva Azul 0",
+     "min": 0,
+     "max": 100,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 39,
+     "key": "curve_b_25",
+     "name": "Curva Azul 25",
+     "min": 0,
+     "max": 100,
+     "def": 25,
+     "prec": 1
+    },
+    {
+     "id": 40,
+     "key": "curve_b_50",
+     "name": "Curva Azul 50",
+     "min": 0,
+     "max": 100,
+     "def": 50,
+     "prec": 1
+    },
+    {
+     "id": 41,
+     "key": "curve_b_75",
+     "name": "Curva Azul 75",
+     "min": 0,
+     "max": 100,
+     "def": 75,
+     "prec": 1
+    },
+    {
+     "id": 42,
+     "key": "curve_b_100",
+     "name": "Curva Azul 100",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 1
+    }
+   ]
+  },
+  {
+   "start": 1010,
+   "end": 1011,
+   "name": "HSL",
+   "collapsed": true,
+   "params": [
+    {
+     "id": 43,
+     "key": "hsl_red_h",
+     "name": "Rojos tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 44,
+     "key": "hsl_red_s",
+     "name": "Rojos sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 45,
+     "key": "hsl_red_l",
+     "name": "Rojos luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 46,
+     "key": "hsl_orange_h",
+     "name": "Naranjas tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 47,
+     "key": "hsl_orange_s",
+     "name": "Naranjas sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 48,
+     "key": "hsl_orange_l",
+     "name": "Naranjas luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 49,
+     "key": "hsl_yellow_h",
+     "name": "Amarillos tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 50,
+     "key": "hsl_yellow_s",
+     "name": "Amarillos sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 51,
+     "key": "hsl_yellow_l",
+     "name": "Amarillos luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 52,
+     "key": "hsl_green_h",
+     "name": "Verdes tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 53,
+     "key": "hsl_green_s",
+     "name": "Verdes sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 54,
+     "key": "hsl_green_l",
+     "name": "Verdes luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 55,
+     "key": "hsl_cyan_h",
+     "name": "Cianes tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 56,
+     "key": "hsl_cyan_s",
+     "name": "Cianes sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 57,
+     "key": "hsl_cyan_l",
+     "name": "Cianes luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 58,
+     "key": "hsl_blue_h",
+     "name": "Azules tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 59,
+     "key": "hsl_blue_s",
+     "name": "Azules sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 60,
+     "key": "hsl_blue_l",
+     "name": "Azules luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 61,
+     "key": "hsl_purple_h",
+     "name": "Morados tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 62,
+     "key": "hsl_purple_s",
+     "name": "Morados sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 63,
+     "key": "hsl_purple_l",
+     "name": "Morados luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 64,
+     "key": "hsl_magenta_h",
+     "name": "Magentas tono",
+     "min": -60,
+     "max": 60,
+     "def": 0,
+     "prec": 1
+    },
+    {
+     "id": 65,
+     "key": "hsl_magenta_s",
+     "name": "Magentas sat",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 66,
+     "key": "hsl_magenta_l",
+     "name": "Magentas luz",
+     "min": -100,
+     "max": 100,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 67,
+     "key": "skin_protect",
+     "name": "Proteger piel",
+     "min": 0,
+     "max": 1,
+     "def": 0,
+     "prec": 0,
+     "type": "checkbox"
+    }
+   ]
+  },
+  {
+   "start": 1012,
+   "end": 1013,
+   "name": "LUT creativo",
+   "collapsed": false,
+   "params": [
+    {
+     "id": 68,
+     "key": "cre_lut",
+     "name": "LUT creativo ID",
+     "min": 0,
+     "max": 9999,
+     "def": 0,
+     "prec": 0
+    },
+    {
+     "id": 69,
+     "key": "cre_mix",
+     "name": "LUT creativo mezcla",
+     "min": 0,
+     "max": 100,
+     "def": 100,
+     "prec": 0
+    }
+   ]
+  }
+ ]
+}

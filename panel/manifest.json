@@ -1,0 +1,31 @@
+{
+  "id": "com.gr8.color",
+  "name": "GR8 Color",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.6.0"
+  },
+  "manifestVersion": 5,
+  "requiredPermissions": {
+    "localFileSystem": "fullAccess"
+  },
+  "entrypoints": [
+    {
+      "id": "gr8color",
+      "type": "panel",
+      "label": { "default": "GR8 Color" },
+      "minimumSize": { "width": 360, "height": 420 },
+      "maximumSize": { "width": 2400, "height": 2400 },
+      "preferredDockedSize": { "width": 560, "height": 760 },
+      "preferredFloatingSize": { "width": 760, "height": 820 },
+      "icons": [
+        { "width": 23, "height": 23, "path": "icons/panel.png", "scale": [1, 2], "theme": ["all"] }
+      ]
+    }
+  ],
+  "icons": [
+    { "width": 48, "height": 48, "path": "icons/plugin.png", "scale": [1, 2], "theme": ["all"], "species": ["pluginList"] }
+  ]
+}

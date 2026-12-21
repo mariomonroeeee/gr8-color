@@ -1,0 +1,20 @@
+[package]
+name = "gr8color"
+version = "0.1.0"
+edition = "2021"
+description = "Efecto GR8 Color para Premiere Pro"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gr8-color-core = { path = "../color-core" }
+after-effects = { git = "https://github.com/virtualritz/after-effects", rev = "c2eb86609b293f046b18bc3e18e110dcc9ae9f17" }
+rayon = "1"
+serde_json = "1"
+parking_lot = "0.12"
+log = "0.4"
+
+[build-dependencies]
+pipl = { git = "https://github.com/virtualritz/after-effects", rev = "c2eb86609b293f046b18bc3e18e110dcc9ae9f17" }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>GR8 Color</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <img id="logo" class="logo" src="icons/logo.png" alt="" style="display: none">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="primaria">Primaria</button>
+        <button class="tab" data-tab="hsl">HSL</button>
+        <button class="tab" data-tab="curvas">Curvas</button>
+        <button class="tab" data-tab="luts">LUTs</button>
+        <button class="tab" data-tab="looks">Looks</button>
+      </nav>
+      <div class="spacer"></div>
+      <div class="strength">
+        <span class="muted">Fuerza</span>
+        <input type="range" id="strength" min="0" max="100" step="1" value="100">
+        <span id="strengthVal" class="num">100%</span>
+      </div>
+      <button id="compare" class="btn">Antes / Después</button>
+    </header>
+
+    <div id="status" class="status"></div>
+
+    <main id="main">
+      <section class="page active" id="page-primaria">
+        <div class="card">
+          <div class="card-head"><h2>Corrección de 3 vías</h2><span class="hint">Arrastra el punto · Shift = fino · doble clic = resetear</span></div>
+          <div class="wheels" id="wheels"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Básicos</h2><button class="btn small" id="resetBasics">Resetear</button></div>
+          <div class="sliders" id="basics"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-hsl">
+        <div class="card">
+          <div class="card-head"><h2>HSL · mueve un color hacia otro</h2>
+            <label class="check"><input type="checkbox" id="skinProtect"> Proteger piel</label>
+          </div>
+          <div class="hsl-row">
+            <div class="hsl-wheel" id="hslWheel"></div>
+            <div class="hsl-list" id="hslList"></div>
+          </div>
+          <div class="hint">Gira el punto para cambiar el tono · acércalo o aléjalo del centro para la saturación.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-curvas">
+        <div class="card">
+          <div class="card-head"><h2>Curvas</h2><button class="btn small" id="resetCurve">Resetear canal</button></div>
+          <div class="chips" id="curveChannels"></div>
+          <div class="curve-box" id="curveBox"></div>
+          <div class="hint">Arrastra los puntos hacia arriba o abajo · doble clic = resetear punto</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-luts">
+        <div class="card">
+          <div class="card-head"><h2>LUTs</h2>
+            <div class="row">
+              <button class="btn small" id="lutFolder">Elegir carpeta</button>
+              <button class="btn small" id="lutRescan">Actualizar</button>
+            </div>
+          </div>
+          <div class="muted small-text" id="lutPath">Sin carpeta. Elige la carpeta donde tienes tus .cube.</div>
+          <div class="row wrap mt">
+            <input type="text" id="lutSearch" class="search" placeholder="Buscar LUT">
+          </div>
+          <div class="chips mt" id="lutChips"></div>
+          <div class="slots mt">
+            <div class="slot" id="slotCam"><div class="muted small-text">LUT de cámara</div><div class="slot-name" id="slotCamName">Ninguno</div>
+              <div class="row"><input type="range" id="camMix" min="0" max="100" value="100"><span class="num" id="camMixVal">100%</span><button class="btn tiny" id="camClear">Quitar</button></div></div>
+            <div class="slot" id="slotCre"><div class="muted small-text">LUT creativo</div><div class="slot-name" id="slotCreName">Ninguno</div>
+              <div class="row"><input type="range" id="creMix" min="0" max="100" value="100"><span class="num" id="creMixVal">100%</span><button class="btn tiny" id="creClear">Quitar</button></div></div>
+          </div>
+          <div class="row wrap mt">
+            <span class="muted small-text">Clic en una miniatura:</span>
+            <div class="chips" id="assignTo"></div>
+          </div>
+          <div class="lut-grid" id="lutGrid"></div>
+          <div class="row wrap mt">
+            <button class="btn small" id="refFrame">Usar fotograma (PNG)</button>
+            <button class="btn small" id="refReset">Imagen de prueba</button>
+            <label class="check"><input type="checkbox" id="namesOnly"> Solo nombres</label>
+          </div>
+          <div class="hint">Para ver tus clips en las miniaturas: en el Monitor del programa usa "Exportar fotograma" como PNG y elígelo aquí.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-looks">
+        <div class="card">
+          <div class="card-head"><h2>Looks GR8</h2></div>
+          <div class="row wrap">
+            <input type="text" id="lookName" class="search" placeholder="Nombre del look">
+            <button class="btn primary small" id="lookSave">Guardar look actual</button>
+          </div>
+          <div class="looks" id="looksList"></div>
+          <div class="row wrap mt">
+            <button class="btn small" id="lookExport">Exportar looks</button>
+            <button class="btn small" id="lookImport">Importar looks</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button class="btn" id="copyGrade">Copiar corrección</button>
+      <button class="btn" id="pasteGrade">Pegar en seleccionados</button>
+      <button class="btn" id="resetAll">Resetear todo</button>
+      <div class="spacer"></div>
+      <span class="muted" id="footInfo"></span>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="lib/pako.min.js"></script>
+  <script src="js/png.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/ppro.js"></script>
+  <script src="js/luts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
