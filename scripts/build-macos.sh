@@ -45,7 +45,7 @@ lipo -info "$B/Contents/MacOS/GR8 Color"
 
 # Que el instalador siempre lo ponga en la carpeta de Adobe (sin "reubicar" el bundle).
 pkgbuild --analyze --root "$STAGE" "$DIST/component.plist"
-$PB -c "Set :0:BundleIsRelocatable false" "$DIST/component.plist"
+plutil -replace 0.BundleIsRelocatable -bool NO "$DIST/component.plist"
 pkgbuild \
   --root "$STAGE" \
   --component-plist "$DIST/component.plist" \
